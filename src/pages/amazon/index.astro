@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Markdown from '../../components/Markdown.astro';
+import Alert from '../../components/Alert.astro';
+import AmazonProductSearch from './_components/AmazonProductSearch';
+
+const explainer = `
+Search for Amazon products by keyword or ASIN (Amazon Standard Identification Number).
+Results include product images, pricing, and affiliate links that track sales through the Amazon Associates program.
+
+Enter a product name like "wireless headphones" or a specific ASIN like "B0XXXXXXXXX".
+`;
+
+const setupInfo = `
+### Configuration Required
+
+To use this feature, you need to set up the following environment variables in your Netlify project:
+
+- \`AMAZON_ACCESS_KEY\`: Your Amazon PA-API Access Key
+- \`AMAZON_SECRET_KEY\`: Your Amazon PA-API Secret Key
+- \`AMAZON_PARTNER_TAG\`: Your Amazon Associates Partner Tag (e.g., \`yoursite-20\`)
+- \`AMAZON_MARKETPLACE\` (optional): The Amazon marketplace (defaults to \`www.amazon.com\`)
+
+You can obtain these credentials by:
+1. Signing up for the [Amazon Associates Program](https://affiliate-program.amazon.com/)
+2. Requesting access to the [Product Advertising API](https://webservices.amazon.com/paapi5/documentation/)
+`;
+---
+
+<Layout title="Amazon Product Search">
+    <h1 class="mb-6">Amazon Product Search</h1>
+
+    <Markdown content={explainer} class="mb-8 text-lg text-gray-300" />
+
+    <div class="mb-8">
+        <AmazonProductSearch client:load />
+    </div>
+
+    <Alert class="mt-12">
+        <Markdown content={setupInfo} />
+    </Alert>
+
+    <div class="mt-8 p-4 rounded-lg bg-gray-800/50 border border-gray-700">
+        <h3 class="text-lg font-semibold mb-2">Amazon Associates Disclosure</h3>
+        <p class="text-sm text-gray-400">
+            As an Amazon Associate, this site earns from qualifying purchases.
+            Product links include affiliate tags that help support this site at no additional cost to you.
+            All product information is provided by Amazon's Product Advertising API.
+        </p>
+    </div>
+</Layout>
