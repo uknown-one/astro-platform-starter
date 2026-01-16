@@ -1,20 +1,301 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Markdown from '../../components/Markdown.astro';
 
-const explainer = `
-# You've reached the fallback page.
+const newArrivals = [
+    {
+        id: 1,
+        name: 'Minimalist Leather Backpack',
+        price: 159.99,
+        category: 'Accessories',
+        isNew: true,
+        isTrending: true,
+        rating: 4.9,
+        reviews: 127,
+        colors: ['#1a1a1a', '#8B4513', '#F5F5DC']
+    },
+    {
+        id: 2,
+        name: 'Smart Home Hub Pro',
+        price: 249.99,
+        category: 'Electronics',
+        isNew: true,
+        isTrending: false,
+        rating: 4.8,
+        reviews: 89,
+        colors: ['#ffffff', '#1a1a1a']
+    },
+    {
+        id: 3,
+        name: 'Organic Cotton Hoodie',
+        price: 79.99,
+        category: 'Fashion',
+        isNew: true,
+        isTrending: true,
+        rating: 4.7,
+        reviews: 256,
+        colors: ['#2F4F4F', '#800020', '#000080', '#F5F5DC']
+    },
+    {
+        id: 4,
+        name: 'Ceramic Pour-Over Set',
+        price: 64.99,
+        category: 'Home & Living',
+        isNew: true,
+        isTrending: false,
+        rating: 4.9,
+        reviews: 73,
+        colors: ['#ffffff', '#708090', '#DEB887']
+    },
+    {
+        id: 5,
+        name: 'Wireless Charging Pad',
+        price: 49.99,
+        category: 'Electronics',
+        isNew: true,
+        isTrending: true,
+        rating: 4.6,
+        reviews: 412,
+        colors: ['#1a1a1a', '#ffffff']
+    },
+    {
+        id: 6,
+        name: 'Bamboo Yoga Mat',
+        price: 89.99,
+        category: 'Sports',
+        isNew: true,
+        isTrending: false,
+        rating: 4.8,
+        reviews: 198,
+        colors: ['#228B22', '#8B4513', '#808080']
+    },
+    {
+        id: 7,
+        name: 'Designer Sunglasses',
+        price: 199.99,
+        category: 'Accessories',
+        isNew: true,
+        isTrending: true,
+        rating: 4.7,
+        reviews: 341,
+        colors: ['#1a1a1a', '#8B4513', '#FFD700']
+    },
+    {
+        id: 8,
+        name: 'Plant-Based Protein Powder',
+        price: 54.99,
+        category: 'Health',
+        isNew: true,
+        isTrending: false,
+        rating: 4.5,
+        reviews: 167,
+        colors: ['#228B22']
+    }
+];
 
-This page is using a [Netlify Edge Function](https://docs.netlify.com/edge-functions/overview/) to rewrite the URL based on visitor geography.
-If you got here, please check if Astro's Netlify Adapter is installed and included in your Astro configuration file.
-
-Edge Functions are framework-agnostic, but are also used behind the scenes to run Astro Middleware on Netlify.
-There are advatanges to using Edge Functions directly, such as the ability to access & transform the response body.
-
-[See more examples](https://edge-functions-examples.netlify.app)
-`;
+const categories = ['All', 'Electronics', 'Fashion', 'Accessories', 'Home & Living', 'Sports', 'Health'];
 ---
 
-<Layout title="Fallback">
-    <Markdown content={explainer} />
+<Layout title="New Arrivals - GreatBuys">
+    <!-- Hero Section -->
+    <section class="new-arrivals-hero text-center py-12 sm:py-16">
+        <div class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-medium rounded-full bg-green-500/20 text-green-400 animate-fade-in">
+            <span class="pulse-dot" style="background: #22c55e;"></span>
+            Fresh Drops Weekly
+        </div>
+        <h1 class="text-5xl sm:text-6xl font-black mb-6 bg-gradient-to-r from-green-400 via-emerald-300 to-teal-400 bg-clip-text text-transparent animate-slide-up">
+            New Arrivals
+        </h1>
+        <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-8 animate-slide-up-delay">
+            Be the first to discover our latest products. Fresh styles, cutting-edge tech, and must-have items just landed.
+        </p>
+
+        <!-- Stats -->
+        <div class="flex flex-wrap justify-center gap-8 sm:gap-12 animate-slide-up-delay-2">
+            <div class="text-center">
+                <span class="block text-3xl sm:text-4xl font-bold text-primary">50+</span>
+                <span class="text-sm text-gray-400">New This Week</span>
+            </div>
+            <div class="text-center">
+                <span class="block text-3xl sm:text-4xl font-bold text-primary">24h</span>
+                <span class="text-sm text-gray-400">Fast Shipping</span>
+            </div>
+            <div class="text-center">
+                <span class="block text-3xl sm:text-4xl font-bold text-primary">100%</span>
+                <span class="text-sm text-gray-400">Authentic</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="category-filter mb-12">
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3">
+            {categories.map((category, index) => (
+                <button class={`filter-btn px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm font-medium transition-all duration-300 ${index === 0 ? 'bg-primary text-primary-content' : 'bg-white/5 border border-white/10 hover:border-primary/50 hover:bg-white/10'}`}>
+                    {category}
+                </button>
+            ))}
+        </div>
+    </section>
+
+    <!-- Featured New Arrival -->
+    <section class="featured-section mb-16">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-green-500/20 via-emerald-500/10 to-teal-500/20 border border-green-500/30">
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row items-center gap-8 p-8 sm:p-12">
+                <div class="flex-1">
+                    <span class="inline-block px-3 py-1 mb-4 text-xs font-bold uppercase tracking-wider bg-green-500 text-white rounded-full">
+                        Featured
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black mb-4">Premium Collection Just Arrived</h2>
+                    <p class="text-gray-300 mb-6 max-w-lg">
+                        Discover our exclusive selection of premium products, crafted with the finest materials and designed for those who appreciate quality.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="/blobs" class="btn btn-primary glow-effect">
+                            Explore Collection
+                        </a>
+                        <a href="/image-cdn" class="btn btn-secondary">
+                            View Lookbook
+                        </a>
+                    </div>
+                </div>
+                <div class="flex-shrink-0 w-full lg:w-80 aspect-square rounded-2xl bg-gradient-to-br from-green-500/30 to-emerald-500/30 flex items-center justify-center">
+                    <span class="text-8xl">✨</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-grid mb-16">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl sm:text-3xl font-bold">Latest Products</h2>
+            <div class="flex items-center gap-2 text-sm text-gray-400">
+                <span>Sort by:</span>
+                <select class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-primary">
+                    <option>Newest</option>
+                    <option>Popular</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {newArrivals.map((product, index) => (
+                <div class="product-card group relative rounded-2xl bg-white/5 border border-white/10 overflow-hidden hover:border-primary/50 transition-all duration-300 hover:-translate-y-1" style={`animation-delay: ${index * 75}ms`}>
+                    <!-- Badges -->
+                    <div class="absolute top-4 left-4 z-10 flex flex-col gap-2">
+                        {product.isNew && (
+                            <span class="inline-block px-2 py-1 text-xs font-bold uppercase tracking-wider bg-green-500 text-white rounded-full">
+                                New
+                            </span>
+                        )}
+                        {product.isTrending && (
+                            <span class="inline-block px-2 py-1 text-xs font-bold uppercase tracking-wider bg-orange-500 text-white rounded-full">
+                                Trending
+                            </span>
+                        )}
+                    </div>
+
+                    <!-- Wishlist Button -->
+                    <button class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300 group/heart">
+                        <svg class="w-5 h-5 text-gray-300 group-hover/heart:text-red-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Image -->
+                    <div class="aspect-square bg-white/5 overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-br from-green-500/20 to-teal-500/20 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                            <span class="text-6xl opacity-50">📦</span>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-5">
+                        <span class="text-xs font-medium text-primary uppercase tracking-wider">{product.category}</span>
+                        <h3 class="font-semibold text-base mt-1 mb-2 text-white group-hover:text-primary transition-colors line-clamp-2">
+                            {product.name}
+                        </h3>
+
+                        <!-- Rating -->
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="flex gap-0.5">
+                                {Array(5).fill(0).map((_, i) => (
+                                    <svg class={`w-3.5 h-3.5 ${i < Math.floor(product.rating) ? 'text-yellow-400' : 'text-gray-600'}`} fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                    </svg>
+                                ))}
+                            </div>
+                            <span class="text-xs text-gray-400">({product.reviews})</span>
+                        </div>
+
+                        <!-- Colors -->
+                        <div class="flex items-center gap-2 mb-4">
+                            {product.colors.slice(0, 4).map((color) => (
+                                <span class="w-4 h-4 rounded-full border border-white/20" style={`background-color: ${color};`}></span>
+                            ))}
+                            {product.colors.length > 4 && (
+                                <span class="text-xs text-gray-400">+{product.colors.length - 4}</span>
+                            )}
+                        </div>
+
+                        <!-- Price & Add to Cart -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-white">${product.price.toFixed(2)}</span>
+                            <button class="w-10 h-10 rounded-full bg-primary hover:bg-primary/80 flex items-center justify-center transition-all duration-300 hover:scale-110">
+                                <svg class="w-5 h-5 text-primary-content" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- Load More -->
+    <section class="load-more text-center mb-16">
+        <button class="btn btn-lg btn-secondary">
+            Load More Products
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+        </button>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="newsletter-cta relative overflow-hidden rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-green-500/20 via-emerald-500/10 to-teal-500/20 border border-green-500/20">
+        <div class="promo-glow" style="background: radial-gradient(ellipse at center, rgba(34, 197, 94, 0.2) 0%, transparent 70%);"></div>
+        <div class="relative z-10 text-center max-w-xl mx-auto">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4">Get Early Access</h2>
+            <p class="text-gray-300 mb-6">Be the first to know when new products drop. Join our VIP list for exclusive early access and special discounts.</p>
+            <form class="flex flex-col sm:flex-row gap-3 justify-center">
+                <input
+                    type="email"
+                    placeholder="Enter your email"
+                    class="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-green-500 transition-colors"
+                />
+                <button type="submit" class="btn btn-primary" style="background: #22c55e;">
+                    Join VIP List
+                </button>
+            </form>
+        </div>
+    </section>
 </Layout>
+
+<style>
+    .product-card {
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
+    }
+
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>

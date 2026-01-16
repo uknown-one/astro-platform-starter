@@ -1,62 +1,250 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-import { cacheHeaders, randomInt } from '../utils';
 
-export const prerender = false;
+const deals = [
+    {
+        id: 1,
+        name: 'Premium Wireless Headphones',
+        originalPrice: 199.99,
+        salePrice: 99.99,
+        discount: 50,
+        image: '/.netlify/images?url=/images/corgi.jpg&w=400&h=400&fit=cover',
+        badge: 'Best Seller',
+        rating: 4.8,
+        reviews: 2847
+    },
+    {
+        id: 2,
+        name: 'Smart Fitness Watch Pro',
+        originalPrice: 349.99,
+        salePrice: 199.99,
+        discount: 43,
+        image: '/.netlify/images?url=/images/corgi.jpg&w=400&h=400&fit=cover',
+        badge: 'Hot Deal',
+        rating: 4.9,
+        reviews: 1523
+    },
+    {
+        id: 3,
+        name: 'Ultra HD 4K Webcam',
+        originalPrice: 149.99,
+        salePrice: 79.99,
+        discount: 47,
+        image: '/.netlify/images?url=/images/corgi.jpg&w=400&h=400&fit=cover',
+        badge: 'Limited',
+        rating: 4.7,
+        reviews: 892
+    },
+    {
+        id: 4,
+        name: 'Portable Bluetooth Speaker',
+        originalPrice: 129.99,
+        salePrice: 64.99,
+        discount: 50,
+        image: '/.netlify/images?url=/images/corgi.jpg&w=400&h=400&fit=cover',
+        badge: 'Flash Sale',
+        rating: 4.6,
+        reviews: 3421
+    },
+    {
+        id: 5,
+        name: 'Mechanical Gaming Keyboard',
+        originalPrice: 179.99,
+        salePrice: 109.99,
+        discount: 39,
+        image: '/.netlify/images?url=/images/corgi.jpg&w=400&h=400&fit=cover',
+        badge: 'Top Rated',
+        rating: 4.9,
+        reviews: 1876
+    },
+    {
+        id: 6,
+        name: 'Ergonomic Office Chair',
+        originalPrice: 399.99,
+        salePrice: 249.99,
+        discount: 38,
+        image: '/.netlify/images?url=/images/corgi.jpg&w=400&h=400&fit=cover',
+        badge: 'New Deal',
+        rating: 4.5,
+        reviews: 654
+    }
+];
 
-const tags = ['/revalidation', 'cats-related', 'all-pets-related'];
-const headers = cacheHeaders(365, tags);
-
-Object.entries(headers).map(([k, v]) => {
-    Astro.response.headers.set(k, v);
-});
-
-const explainer = `
-This is a server-rendered page, last created at \`${new Date().toUTCString()}\` with a few extra response headers:
-
-~~~js
-${JSON.stringify(headers, null, 2)}
-~~~
-
-Meaning: **for browsers,** this is a non-cacheable page. At the **CDN level,** it *is* cacheable for up to a year (and Netlify also automatically busts the cache on new deployments, by default).
-
-But there's something more: the \`Cache-Tag\` header, in tandem with the [purge API](https://docs.netlify.com/platform/caching/#on-demand-invalidation), allows a developer to invalidate at will any
-pieces of content (pages, JSON responses, or whatnot) based on the tags associated with them. Tags are completely up to you to decide on, and allow for very powerful patterns.
-
-In real-world applications, you may want to use [stale-while-revalidate](https://docs.netlify.com/platform/caching/#stale-while-revalidate-directive) as well, so that end-users don't experience 
-a performance hit as pages are being rebuilt.
-
-Use the button below to invlidate a random tag out of this page's tags, then refresh the page.
-`;
-
-const exampleTag = tags[randomInt(0, tags.length - 1)];
+const categories = [
+    { name: 'Electronics', count: 156, icon: '📱' },
+    { name: 'Fashion', count: 243, icon: '👗' },
+    { name: 'Home & Garden', count: 89, icon: '🏠' },
+    { name: 'Sports', count: 127, icon: '⚽' }
+];
 ---
 
-<Layout title="Revalidation">
-    <h1 class="mb-10">Revalidating Server Content</h1>
-    <Markdown content={explainer} class="mb-10" />
-    <div class="flex flex-wrap gap-4">
-        <button class="revalidate-button btn" data-tag={exampleTag}>Invalidate tag: {exampleTag}</button>
-        <button class="btn" onclick="location.reload()">Reload page</button>
-    </div>
+<Layout title="Deals - GreatBuys">
+    <!-- Hero Section -->
+    <section class="deals-hero text-center py-12 sm:py-16">
+        <div class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-medium rounded-full bg-red-500/20 text-red-400 animate-fade-in">
+            <span class="pulse-dot" style="background: #ef4444;"></span>
+            Limited Time Offers
+        </div>
+        <h1 class="text-5xl sm:text-6xl font-black mb-6 bg-gradient-to-r from-red-400 via-primary to-orange-400 bg-clip-text text-transparent animate-slide-up">
+            Hot Deals
+        </h1>
+        <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-8 animate-slide-up-delay">
+            Discover incredible savings on premium products. Up to 50% off on selected items - but hurry, these deals won't last!
+        </p>
+
+        <!-- Countdown Timer -->
+        <div class="flex justify-center gap-4 mb-8 animate-slide-up-delay-2">
+            <div class="countdown-item bg-white/10 rounded-xl p-4 min-w-20">
+                <span class="block text-3xl font-bold text-primary" id="hours">23</span>
+                <span class="text-xs text-gray-400 uppercase tracking-wider">Hours</span>
+            </div>
+            <div class="countdown-item bg-white/10 rounded-xl p-4 min-w-20">
+                <span class="block text-3xl font-bold text-primary" id="minutes">59</span>
+                <span class="text-xs text-gray-400 uppercase tracking-wider">Minutes</span>
+            </div>
+            <div class="countdown-item bg-white/10 rounded-xl p-4 min-w-20">
+                <span class="block text-3xl font-bold text-primary" id="seconds">59</span>
+                <span class="text-xs text-gray-400 uppercase tracking-wider">Seconds</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Filter -->
+    <section class="categories-section mb-12">
+        <div class="flex flex-wrap justify-center gap-4">
+            {categories.map((category) => (
+                <button class="category-btn flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 border border-white/10 hover:border-primary/50 hover:bg-white/10 transition-all duration-300">
+                    <span class="text-xl">{category.icon}</span>
+                    <span class="font-medium">{category.name}</span>
+                    <span class="text-sm text-gray-400">({category.count})</span>
+                </button>
+            ))}
+        </div>
+    </section>
+
+    <!-- Deals Grid -->
+    <section class="deals-grid mb-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {deals.map((deal, index) => (
+                <div class="deal-card group relative rounded-2xl bg-white/5 border border-white/10 overflow-hidden hover:border-primary/50 transition-all duration-300 hover:-translate-y-1" style={`animation-delay: ${index * 100}ms`}>
+                    <!-- Badge -->
+                    <div class="absolute top-4 left-4 z-10">
+                        <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider bg-red-500 text-white rounded-full">
+                            {deal.badge}
+                        </span>
+                    </div>
+
+                    <!-- Discount Badge -->
+                    <div class="absolute top-4 right-4 z-10">
+                        <span class="inline-flex items-center justify-center w-12 h-12 text-sm font-bold bg-primary text-primary-content rounded-full">
+                            -{deal.discount}%
+                        </span>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="aspect-square bg-white/5 overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-br from-primary/20 to-complementary/20 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                            <span class="text-6xl opacity-50">📦</span>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-5">
+                        <h3 class="font-semibold text-lg mb-2 text-white group-hover:text-primary transition-colors">
+                            {deal.name}
+                        </h3>
+
+                        <!-- Rating -->
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="flex gap-0.5">
+                                {Array(5).fill(0).map((_, i) => (
+                                    <svg class={`w-4 h-4 ${i < Math.floor(deal.rating) ? 'text-yellow-400' : 'text-gray-600'}`} fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                    </svg>
+                                ))}
+                            </div>
+                            <span class="text-sm text-gray-400">({deal.reviews.toLocaleString()})</span>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="text-2xl font-bold text-primary">${deal.salePrice.toFixed(2)}</span>
+                            <span class="text-lg text-gray-500 line-through">${deal.originalPrice.toFixed(2)}</span>
+                        </div>
+
+                        <!-- Add to Cart Button -->
+                        <button class="w-full btn btn-primary group-hover:glow-effect">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-section relative overflow-hidden rounded-3xl p-8 sm:p-12 mb-16 bg-gradient-to-r from-red-500/20 via-primary/20 to-orange-500/20 border border-primary/20">
+        <div class="promo-glow"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <h2 class="text-3xl sm:text-4xl font-black mb-2">Extra 10% Off Your First Order!</h2>
+                <p class="text-gray-300">Use code <span class="font-bold text-primary">WELCOME10</span> at checkout</p>
+            </div>
+            <a href="/blobs" class="btn btn-lg btn-primary glow-effect whitespace-nowrap">
+                Shop Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section text-center py-12 border-t border-white/10">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-4">Never Miss a Deal</h2>
+        <p class="text-gray-400 mb-6 max-w-md mx-auto">Subscribe to our newsletter and be the first to know about exclusive offers.</p>
+        <form class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+            <input
+                type="email"
+                placeholder="Enter your email"
+                class="flex-1 px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors"
+            />
+            <button type="submit" class="btn btn-primary">
+                Subscribe
+            </button>
+        </form>
+    </section>
 </Layout>
 
-<script>
-    function revalidate(tag: string) {
-        fetch('/api/revalidate', {
-            method: 'POST',
-            body: JSON.stringify({ tags: [tag] }),
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        });
-        alert(`Invalidated tag: ${tag}`);
+<style>
+    .deal-card {
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
     }
 
-    const revalidateButton = document.querySelectorAll('button.revalidate-button')[0];
-    revalidateButton.addEventListener('click', (e) => {
-        const tag = (e.target as HTMLButtonElement).getAttribute('data-tag');
-        revalidate(tag);
-    });
+    .countdown-item {
+        animation: fade-in 0.6s ease-out forwards;
+    }
+</style>
+
+<script>
+    // Countdown timer
+    function updateCountdown() {
+        const now = new Date();
+        const endOfDay = new Date();
+        endOfDay.setHours(23, 59, 59, 999);
+
+        const diff = endOfDay.getTime() - now.getTime();
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('hours')!.textContent = hours.toString().padStart(2, '0');
+        document.getElementById('minutes')!.textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds')!.textContent = seconds.toString().padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 </script>

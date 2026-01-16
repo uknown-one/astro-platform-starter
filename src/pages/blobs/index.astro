@@ -1,26 +1,413 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Markdown from '../../components/Markdown.astro';
-import ShapeEditor from './_components/ShapeEditor.tsx';
-import { uploadDisabled } from '../../utils';
 
-const explainer = `
-[Netlify Blobs](https://docs.netlify.com/blobs/overview/) provides an object store for any kind of data, be it JSON, binary, 
-or [really](https://mk.gg/projects/chalkstream) anything else ([really!](https://mk.gg/projects/turbofan)). In this example, the blob store is used to **hold the data of user-generated random blobby shapes**.
+const allProducts = [
+    {
+        id: 1,
+        name: 'Premium Wireless Headphones',
+        price: 199.99,
+        originalPrice: null,
+        category: 'Electronics',
+        rating: 4.8,
+        reviews: 2847,
+        inStock: true,
+        colors: ['#1a1a1a', '#ffffff', '#f67280']
+    },
+    {
+        id: 2,
+        name: 'Smart Fitness Watch Pro',
+        price: 299.99,
+        originalPrice: 349.99,
+        category: 'Electronics',
+        rating: 4.9,
+        reviews: 1523,
+        inStock: true,
+        colors: ['#1a1a1a', '#355c7d']
+    },
+    {
+        id: 3,
+        name: 'Minimalist Leather Backpack',
+        price: 159.99,
+        originalPrice: null,
+        category: 'Accessories',
+        rating: 4.7,
+        reviews: 892,
+        inStock: true,
+        colors: ['#8B4513', '#1a1a1a', '#F5F5DC']
+    },
+    {
+        id: 4,
+        name: 'Organic Cotton Hoodie',
+        price: 79.99,
+        originalPrice: null,
+        category: 'Fashion',
+        rating: 4.6,
+        reviews: 1234,
+        inStock: true,
+        colors: ['#2F4F4F', '#800020', '#000080']
+    },
+    {
+        id: 5,
+        name: 'Ceramic Pour-Over Coffee Set',
+        price: 64.99,
+        originalPrice: 84.99,
+        category: 'Home & Living',
+        rating: 4.9,
+        reviews: 567,
+        inStock: true,
+        colors: ['#ffffff', '#DEB887']
+    },
+    {
+        id: 6,
+        name: 'Portable Bluetooth Speaker',
+        price: 129.99,
+        originalPrice: null,
+        category: 'Electronics',
+        rating: 4.5,
+        reviews: 3421,
+        inStock: true,
+        colors: ['#1a1a1a', '#228B22', '#4169E1']
+    },
+    {
+        id: 7,
+        name: 'Bamboo Yoga Mat',
+        price: 89.99,
+        originalPrice: null,
+        category: 'Sports',
+        rating: 4.8,
+        reviews: 198,
+        inStock: true,
+        colors: ['#228B22', '#8B4513']
+    },
+    {
+        id: 8,
+        name: 'Designer Sunglasses',
+        price: 199.99,
+        originalPrice: 249.99,
+        category: 'Accessories',
+        rating: 4.7,
+        reviews: 341,
+        inStock: false,
+        colors: ['#1a1a1a', '#8B4513']
+    },
+    {
+        id: 9,
+        name: 'Mechanical Gaming Keyboard',
+        price: 149.99,
+        originalPrice: null,
+        category: 'Electronics',
+        rating: 4.9,
+        reviews: 1876,
+        inStock: true,
+        colors: ['#1a1a1a', '#ffffff']
+    },
+    {
+        id: 10,
+        name: 'Plant-Based Protein Powder',
+        price: 54.99,
+        originalPrice: null,
+        category: 'Health',
+        rating: 4.5,
+        reviews: 723,
+        inStock: true,
+        colors: ['#228B22']
+    },
+    {
+        id: 11,
+        name: 'Smart Home Hub',
+        price: 249.99,
+        originalPrice: 299.99,
+        category: 'Electronics',
+        rating: 4.6,
+        reviews: 456,
+        inStock: true,
+        colors: ['#ffffff', '#1a1a1a']
+    },
+    {
+        id: 12,
+        name: 'Ergonomic Office Chair',
+        price: 399.99,
+        originalPrice: null,
+        category: 'Home & Living',
+        rating: 4.8,
+        reviews: 654,
+        inStock: true,
+        colors: ['#1a1a1a', '#808080']
+    }
+];
 
-Below is an Astro island with a React component for editing, uploading and viewing blobs to the blob store 🙂.
-`;
-
-const uploadDisabledText = `
-User uploads are disabled in this site. To run your own and try it out: 
-<a href="https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/astro-platform-starter">
-<img src="https://www.netlify.com/img/deploy/button.svg" style="display: inline;" alt="Deploy to Netlify" />
-</a>
-`;
+const categories = ['All Products', 'Electronics', 'Fashion', 'Accessories', 'Home & Living', 'Sports', 'Health'];
+const sortOptions = ['Featured', 'Newest', 'Price: Low to High', 'Price: High to Low', 'Top Rated'];
 ---
 
-<Layout title="Blobs">
-    <h1 class="mb-10">Blobs x Blobs</h1>
-    <Markdown content={explainer} class="mb-12" />
-    <ShapeEditor client:load />
+<Layout title="Shop - GreatBuys">
+    <!-- Hero Section -->
+    <section class="shop-hero text-center py-12 sm:py-16">
+        <h1 class="text-5xl sm:text-6xl font-black mb-6 bg-gradient-to-r from-primary via-complementary to-accent bg-clip-text text-transparent animate-slide-up">
+            Shop All Products
+        </h1>
+        <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-8 animate-slide-up-delay">
+            Discover our complete collection of premium products. Quality meets value in every item.
+        </p>
+
+        <!-- Search Bar -->
+        <div class="max-w-2xl mx-auto animate-slide-up-delay-2">
+            <div class="relative">
+                <input
+                    type="text"
+                    placeholder="Search products..."
+                    class="w-full px-6 py-4 pl-14 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-primary transition-colors text-lg"
+                />
+                <svg class="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="flex flex-col lg:flex-row gap-8 mb-16">
+        <!-- Sidebar Filters -->
+        <aside class="lg:w-64 flex-shrink-0">
+            <div class="sticky top-8 space-y-6">
+                <!-- Categories -->
+                <div class="filter-section p-6 rounded-2xl bg-white/5 border border-white/10">
+                    <h3 class="font-semibold text-lg mb-4">Categories</h3>
+                    <div class="space-y-2">
+                        {categories.map((category, index) => (
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="radio" name="category" class="w-4 h-4 text-primary bg-white/10 border-white/20 focus:ring-primary" checked={index === 0} />
+                                <span class="text-gray-300 group-hover:text-white transition-colors">{category}</span>
+                            </label>
+                        ))}
+                    </div>
+                </div>
+
+                <!-- Price Range -->
+                <div class="filter-section p-6 rounded-2xl bg-white/5 border border-white/10">
+                    <h3 class="font-semibold text-lg mb-4">Price Range</h3>
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <input
+                                type="number"
+                                placeholder="Min"
+                                class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-500 focus:outline-none focus:border-primary text-sm"
+                            />
+                            <input
+                                type="number"
+                                placeholder="Max"
+                                class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-500 focus:outline-none focus:border-primary text-sm"
+                            />
+                        </div>
+                        <button class="w-full btn btn-secondary text-sm py-2">Apply Filter</button>
+                    </div>
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter-section p-6 rounded-2xl bg-white/5 border border-white/10">
+                    <h3 class="font-semibold text-lg mb-4">Rating</h3>
+                    <div class="space-y-2">
+                        {[4, 3, 2, 1].map((rating) => (
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" class="w-4 h-4 text-primary bg-white/10 border-white/20 rounded focus:ring-primary" />
+                                <div class="flex items-center gap-1">
+                                    {Array(5).fill(0).map((_, i) => (
+                                        <svg class={`w-4 h-4 ${i < rating ? 'text-yellow-400' : 'text-gray-600'}`} fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    ))}
+                                    <span class="text-sm text-gray-400 ml-1">& Up</span>
+                                </div>
+                            </label>
+                        ))}
+                    </div>
+                </div>
+
+                <!-- Availability -->
+                <div class="filter-section p-6 rounded-2xl bg-white/5 border border-white/10">
+                    <h3 class="font-semibold text-lg mb-4">Availability</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-primary bg-white/10 border-white/20 rounded focus:ring-primary" checked />
+                            <span class="text-gray-300 group-hover:text-white transition-colors">In Stock</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-4 h-4 text-primary bg-white/10 border-white/20 rounded focus:ring-primary" />
+                            <span class="text-gray-300 group-hover:text-white transition-colors">Out of Stock</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <main class="flex-1">
+            <!-- Toolbar -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-gray-400">
+                    Showing <span class="text-white font-medium">{allProducts.length}</span> products
+                </p>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm text-gray-400">Sort:</span>
+                        <select class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-primary">
+                            {sortOptions.map((option) => (
+                                <option>{option}</option>
+                            ))}
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                            </svg>
+                        </button>
+                        <button class="p-2 rounded-lg bg-white/5 hover:bg-white/20 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                {allProducts.map((product, index) => (
+                    <div class="product-card group relative rounded-2xl bg-white/5 border border-white/10 overflow-hidden hover:border-primary/50 transition-all duration-300 hover:-translate-y-1" style={`animation-delay: ${index * 50}ms`}>
+                        <!-- Sale Badge -->
+                        {product.originalPrice && (
+                            <div class="absolute top-4 left-4 z-10">
+                                <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider bg-red-500 text-white rounded-full">
+                                    Sale
+                                </span>
+                            </div>
+                        )}
+
+                        <!-- Out of Stock Overlay -->
+                        {!product.inStock && (
+                            <div class="absolute inset-0 bg-black/50 z-10 flex items-center justify-center">
+                                <span class="px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-white font-medium">
+                                    Out of Stock
+                                </span>
+                            </div>
+                        )}
+
+                        <!-- Wishlist Button -->
+                        <button class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300 group/heart">
+                            <svg class="w-5 h-5 text-gray-300 group-hover/heart:text-red-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </button>
+
+                        <!-- Image -->
+                        <div class="aspect-square bg-white/5 overflow-hidden">
+                            <div class="w-full h-full bg-gradient-to-br from-primary/20 to-complementary/20 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                                <span class="text-6xl opacity-50">📦</span>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-5">
+                            <span class="text-xs font-medium text-primary uppercase tracking-wider">{product.category}</span>
+                            <h3 class="font-semibold text-base mt-1 mb-2 text-white group-hover:text-primary transition-colors line-clamp-2">
+                                {product.name}
+                            </h3>
+
+                            <!-- Rating -->
+                            <div class="flex items-center gap-2 mb-3">
+                                <div class="flex gap-0.5">
+                                    {Array(5).fill(0).map((_, i) => (
+                                        <svg class={`w-3.5 h-3.5 ${i < Math.floor(product.rating) ? 'text-yellow-400' : 'text-gray-600'}`} fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    ))}
+                                </div>
+                                <span class="text-xs text-gray-400">({product.reviews.toLocaleString()})</span>
+                            </div>
+
+                            <!-- Colors -->
+                            <div class="flex items-center gap-2 mb-4">
+                                {product.colors.slice(0, 4).map((color) => (
+                                    <span class="w-4 h-4 rounded-full border border-white/20" style={`background-color: ${color};`}></span>
+                                ))}
+                                {product.colors.length > 4 && (
+                                    <span class="text-xs text-gray-400">+{product.colors.length - 4}</span>
+                                )}
+                            </div>
+
+                            <!-- Price & Add to Cart -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl font-bold text-white">${product.price.toFixed(2)}</span>
+                                    {product.originalPrice && (
+                                        <span class="text-sm text-gray-500 line-through">${product.originalPrice.toFixed(2)}</span>
+                                    )}
+                                </div>
+                                <button
+                                    class={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${product.inStock ? 'bg-primary hover:bg-primary/80 hover:scale-110' : 'bg-gray-600 cursor-not-allowed'}`}
+                                    disabled={!product.inStock}
+                                >
+                                    <svg class="w-5 h-5 text-primary-content" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex items-center justify-center gap-2 mt-12">
+                <button class="p-2 rounded-lg bg-white/5 hover:bg-white/20 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                <button class="w-10 h-10 rounded-lg bg-primary text-primary-content font-medium">1</button>
+                <button class="w-10 h-10 rounded-lg bg-white/5 hover:bg-white/20 transition-colors">2</button>
+                <button class="w-10 h-10 rounded-lg bg-white/5 hover:bg-white/20 transition-colors">3</button>
+                <span class="text-gray-500 px-2">...</span>
+                <button class="w-10 h-10 rounded-lg bg-white/5 hover:bg-white/20 transition-colors">12</button>
+                <button class="p-2 rounded-lg bg-white/5 hover:bg-white/20 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section mb-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+                { icon: '🚚', title: 'Free Shipping', description: 'On orders over $50' },
+                { icon: '↩️', title: 'Easy Returns', description: '30-day return policy' },
+                { icon: '🔒', title: 'Secure Payment', description: '256-bit SSL encryption' },
+                { icon: '💬', title: '24/7 Support', description: 'Chat with our team' }
+            ].map((benefit) => (
+                <div class="benefit-card text-center p-6 rounded-2xl bg-white/5 border border-white/10">
+                    <span class="block text-4xl mb-3">{benefit.icon}</span>
+                    <h3 class="font-semibold text-white mb-1">{benefit.title}</h3>
+                    <p class="text-sm text-gray-400">{benefit.description}</p>
+                </div>
+            ))}
+        </div>
+    </section>
 </Layout>
+
+<style>
+    .product-card {
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
+    }
+
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>

@@ -1,119 +1,270 @@
 ---
-import { Image } from 'astro:assets';
-import corgi from '../assets/corgi.jpg';
-import Diff from '../components/Diff.astro';
-import Markdown from '../components/Markdown.astro';
 import Layout from '../layouts/Layout.astro';
 
-const sampleImage = '/images/corgi.jpg';
+const collections = [
+    {
+        id: 1,
+        name: 'Summer Essentials',
+        description: 'Stay cool and stylish with our curated summer picks',
+        productCount: 48,
+        image: 'gradient-summer',
+        featured: true,
+        gradient: 'from-orange-400 via-pink-500 to-purple-500'
+    },
+    {
+        id: 2,
+        name: 'Tech Innovators',
+        description: 'Cutting-edge gadgets for the modern lifestyle',
+        productCount: 36,
+        image: 'gradient-tech',
+        featured: false,
+        gradient: 'from-cyan-400 via-blue-500 to-indigo-500'
+    },
+    {
+        id: 3,
+        name: 'Home & Comfort',
+        description: 'Transform your space into a cozy sanctuary',
+        productCount: 52,
+        image: 'gradient-home',
+        featured: true,
+        gradient: 'from-amber-400 via-orange-500 to-red-500'
+    },
+    {
+        id: 4,
+        name: 'Fitness & Wellness',
+        description: 'Gear up for your health and fitness journey',
+        productCount: 29,
+        image: 'gradient-fitness',
+        featured: false,
+        gradient: 'from-green-400 via-emerald-500 to-teal-500'
+    },
+    {
+        id: 5,
+        name: 'Premium Accessories',
+        description: 'Elevate your look with designer accessories',
+        productCount: 67,
+        image: 'gradient-accessories',
+        featured: true,
+        gradient: 'from-violet-400 via-purple-500 to-fuchsia-500'
+    },
+    {
+        id: 6,
+        name: 'Work From Home',
+        description: 'Everything you need for the perfect home office',
+        productCount: 41,
+        image: 'gradient-wfh',
+        featured: false,
+        gradient: 'from-slate-400 via-gray-500 to-zinc-600'
+    }
+];
 
-const forceWebP = process.env.NODE_ENV = "development";
-const sampleImageSrcSet = [640, 1280, 2048]
-    .map((size) => {
-        return `/.netlify/images?url=${sampleImage}&w=${size}${forceWebP ? '&fm=webp' : ''} ${size}w`;
-    })
-    .join(', ');
-const sizes = '(max-width: 1024px) 100vw, 1024px';
-
-const astroImageSnippet = `
-## Using the built-in Astro &lt;Image /&gt; component
-
-Astro's \`Image\` component will automatically use Netlify Image CDN to serve optimized images.
-
-~~~jsx
+const featuredProducts = [
+    { name: 'Wireless Earbuds Pro', price: 149.99, collection: 'Tech Innovators' },
+    { name: 'Linen Summer Dress', price: 89.99, collection: 'Summer Essentials' },
+    { name: 'Smart Standing Desk', price: 599.99, collection: 'Work From Home' },
+    { name: 'Yoga Mat Premium', price: 79.99, collection: 'Fitness & Wellness' }
+];
 ---
-import { Image } from 'astro:assets';
-import corgi from '../assets/corgi.jpg';
----
-// Later in your markup...
-<Image src={corgi} alt="Corgi" /* ... additional props */ />
-~~~
-`;
 
-const originalVsCdnSnippet = `
-## Original vs. optimized image: can you tell the difference?
+<Layout title="Collections - GreatBuys">
+    <!-- Hero Section -->
+    <section class="collections-hero text-center py-12 sm:py-16">
+        <div class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-medium rounded-full bg-purple-500/20 text-purple-400 animate-fade-in">
+            <span class="pulse-dot" style="background: #a855f7;"></span>
+            Curated For You
+        </div>
+        <h1 class="text-5xl sm:text-6xl font-black mb-6 bg-gradient-to-r from-purple-400 via-pink-400 to-rose-400 bg-clip-text text-transparent animate-slide-up">
+            Collections
+        </h1>
+        <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-8 animate-slide-up-delay">
+            Explore our thoughtfully curated collections. Each one tells a unique story and brings together the finest products for every lifestyle.
+        </p>
+    </section>
 
-In the code below, a regular \`<img>\` tag is used in both cases for a framework-agnostic example. 
-Note that aside from Astro's \`Image\` or rolling your own \`<img>\` tags, you can also use the excellent [unpic-img](https://unpic.pics/) package.
-
-~~~jsx
-// <== On the left, the original image
-<img src="/images/corgi.jpg" alt="Corgi" />
-
-// ==> On the right, explicitly using Netlify Image CDN endpoint for a responsive image
-<img 
-  srcSet="${sampleImageSrcSet}"
-  sizes="${sizes}" 
-  alt="Corgi" 
-/>
-~~~
-`;
-
-const devModeWarning = `
-In local development, optimization is performed locally without automatic format
-detection, so format is set to WebP.
-`;
----
-
-<Layout title="Image CDN">
-    <div class="flex flex-col gap-12 sm:gap-16">
-        <section>
-            <h1>Image CDN</h1>
-        </section>
-        <section>
-            <Markdown content={astroImageSnippet} class="mb-8" />
-            <figure>
-                <Image src={corgi} alt="Corgi" class="border-2 border-white rounded-lg" />
-                <figcaption class="mt-2 text-sm italic">
-                    Credit: photo by <a href="https://unsplash.com/@alvannee">Alvan Nee</a> on
-                    <a href="https://unsplash.com/photos/long-coated-white-and-brown-dog-lvFlpqEvuRM"> Unsplash </a>
-                </figcaption>
-            </figure>
-        </section>
-        <section>
-            <Markdown content={originalVsCdnSnippet} class="mb-8" />
-            <Diff class="border-2 border-white rounded-lg image-diff aspect-3/2">
-                <Fragment slot="item-1">
-                    <div>
-                        <div class="relative">
-                            <span class="hidden absolute py-1.5 px-2.5 text-sm rounded-md bg-gray-900/70 top-2.5 left-2.5"></span>
-                            <img src={sampleImage} alt="Corgi" />
+    <!-- Featured Collections -->
+    <section class="featured-collections mb-16">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-8 text-center">Featured Collections</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {collections.filter(c => c.featured).map((collection, index) => (
+                <a href="/blobs" class="featured-collection-card group relative overflow-hidden rounded-3xl h-80 block" style={`animation-delay: ${index * 100}ms`}>
+                    <div class={`absolute inset-0 bg-gradient-to-br ${collection.gradient} opacity-80 group-hover:opacity-90 transition-opacity duration-300`}></div>
+                    <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors duration-300"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-8">
+                        <span class="inline-block w-fit px-3 py-1 mb-4 text-xs font-bold uppercase tracking-wider bg-white/20 text-white rounded-full backdrop-blur-sm">
+                            {collection.productCount} Products
+                        </span>
+                        <h3 class="text-3xl font-black text-white mb-2 group-hover:translate-x-2 transition-transform duration-300">
+                            {collection.name}
+                        </h3>
+                        <p class="text-white/80 mb-4 max-w-md">
+                            {collection.description}
+                        </p>
+                        <div class="flex items-center gap-2 text-white font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span>Explore Collection</span>
+                            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
                         </div>
                     </div>
-                </Fragment>
-                <Fragment slot="item-2">
-                    <div>
-                        <div class="relative">
-                            <span class="hidden absolute py-1.5 px-2.5 text-sm rounded-md bg-gray-900/70 top-2.5 right-2.5"></span>
+                </a>
+            ))}
+        </div>
+    </section>
 
-                            <img srcset={sampleImageSrcSet} alt="Corgi" />
+    <!-- All Collections Grid -->
+    <section class="all-collections mb-16">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl sm:text-3xl font-bold">All Collections</h2>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                    </svg>
+                </button>
+                <button class="p-2 rounded-lg bg-white/5 hover:bg-white/20 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {collections.map((collection, index) => (
+                <a href="/blobs" class="collection-card group rounded-2xl bg-white/5 border border-white/10 overflow-hidden hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 block" style={`animation-delay: ${index * 75}ms`}>
+                    <!-- Image -->
+                    <div class="aspect-video overflow-hidden">
+                        <div class={`w-full h-full bg-gradient-to-br ${collection.gradient} flex items-center justify-center group-hover:scale-105 transition-transform duration-500`}>
+                            <span class="text-6xl text-white/50">
+                                {collection.id === 1 && '☀️'}
+                                {collection.id === 2 && '💻'}
+                                {collection.id === 3 && '🏠'}
+                                {collection.id === 4 && '💪'}
+                                {collection.id === 5 && '👜'}
+                                {collection.id === 6 && '🪑'}
+                            </span>
                         </div>
                     </div>
-                </Fragment>
-            </Diff>
-        </section>
-    </div>
+
+                    <!-- Content -->
+                    <div class="p-5">
+                        <div class="flex items-start justify-between mb-2">
+                            <h3 class="font-semibold text-lg text-white group-hover:text-primary transition-colors">
+                                {collection.name}
+                            </h3>
+                            {collection.featured && (
+                                <span class="inline-block px-2 py-1 text-xs font-bold uppercase tracking-wider bg-purple-500/20 text-purple-400 rounded-full">
+                                    Featured
+                                </span>
+                            )}
+                        </div>
+                        <p class="text-sm text-gray-400 mb-4 line-clamp-2">
+                            {collection.description}
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">{collection.productCount} products</span>
+                            <span class="flex items-center gap-1 text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                                Shop Now
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            ))}
+        </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="shop-by-category mb-16">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-8 text-center">Shop by Category</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {[
+                { name: 'Electronics', icon: '📱', count: 234 },
+                { name: 'Fashion', icon: '👗', count: 512 },
+                { name: 'Home', icon: '🏠', count: 189 },
+                { name: 'Sports', icon: '⚽', count: 167 },
+                { name: 'Beauty', icon: '💄', count: 298 },
+                { name: 'Books', icon: '📚', count: 143 }
+            ].map((category) => (
+                <a href="/blobs" class="category-item group text-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 hover:bg-white/10 transition-all duration-300">
+                    <span class="block text-4xl mb-3 group-hover:scale-110 transition-transform duration-300">{category.icon}</span>
+                    <h3 class="font-medium text-white mb-1">{category.name}</h3>
+                    <span class="text-sm text-gray-400">{category.count} items</span>
+                </a>
+            ))}
+        </div>
+    </section>
+
+    <!-- Featured Products from Collections -->
+    <section class="featured-products mb-16">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl sm:text-3xl font-bold">From Our Collections</h2>
+            <a href="/blobs" class="text-primary hover:text-primary/80 font-medium flex items-center gap-1">
+                View All
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {featuredProducts.map((product, index) => (
+                <div class="product-preview group rounded-2xl bg-white/5 border border-white/10 overflow-hidden hover:border-primary/50 transition-all duration-300" style={`animation-delay: ${index * 75}ms`}>
+                    <div class="aspect-square bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+                        <span class="text-5xl opacity-50">📦</span>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-primary font-medium uppercase tracking-wider">{product.collection}</span>
+                        <h3 class="font-medium text-white mt-1 mb-2 group-hover:text-primary transition-colors">{product.name}</h3>
+                        <span class="text-lg font-bold text-primary">${product.price.toFixed(2)}</span>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner relative overflow-hidden rounded-3xl p-8 sm:p-12 mb-16 bg-gradient-to-r from-purple-500/20 via-pink-500/20 to-rose-500/20 border border-purple-500/20">
+        <div class="promo-glow" style="background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.2) 0%, transparent 70%);"></div>
+        <div class="relative z-10 text-center max-w-2xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-black mb-4">Can't Find What You're Looking For?</h2>
+            <p class="text-gray-300 mb-6">
+                Browse our complete catalog or let us help you find the perfect product for your needs.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/blobs" class="btn btn-lg btn-primary glow-effect">
+                    Browse All Products
+                </a>
+                <a href="/" class="btn btn-lg btn-secondary">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
 </Layout>
 
-<script>
-    const images = document.querySelectorAll<HTMLImageElement>('.image-diff img');
-
-    images.forEach((image) => {
-        if (image.complete) {
-            showImageSize(image);
-        } else {
-            image.addEventListener('load', () => {
-                showImageSize(image);
-            });
-        }
-    });
-
-    function showImageSize(image: HTMLImageElement) {
-        const imageEntry = window?.performance?.getEntriesByName(image.currentSrc)?.[0] as PerformanceResourceTiming;
-        if (imageEntry && imageEntry.encodedBodySize) {
-            const imageOverlay = image.previousElementSibling;
-            imageOverlay.classList.remove('hidden');
-            imageOverlay.textContent = `Size: ${Math.ceil(imageEntry.encodedBodySize / 1024)}KB`;
-        }
+<style>
+    .featured-collection-card {
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
     }
-</script>
+
+    .collection-card {
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
+    }
+
+    .product-preview {
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
+    }
+
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>

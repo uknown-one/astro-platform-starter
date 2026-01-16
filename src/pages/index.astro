@@ -1,19 +1,169 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
+const features = [
+    {
+        icon: '🚀',
+        title: 'Lightning Fast',
+        description: 'Experience blazing fast load times with our optimized delivery network.'
+    },
+    {
+        icon: '🛡️',
+        title: 'Secure & Reliable',
+        description: 'Your data is protected with enterprise-grade security and 99.9% uptime.'
+    },
+    {
+        icon: '💎',
+        title: 'Premium Quality',
+        description: 'Only the best products, carefully curated for our valued customers.'
+    },
+    {
+        icon: '🎯',
+        title: 'Best Prices',
+        description: 'Competitive pricing with exclusive deals you won\'t find anywhere else.'
+    }
+];
 
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const testimonials = [
+    {
+        name: 'Sarah M.',
+        text: 'Absolutely love shopping here! The quality and service are unmatched.',
+        rating: 5
+    },
+    {
+        name: 'James K.',
+        text: 'Fast delivery and amazing products. This is my go-to store now!',
+        rating: 5
+    },
+    {
+        name: 'Emily R.',
+        text: 'Great deals and the customer support is incredibly helpful.',
+        rating: 5
+    }
+];
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="GreatBuys - Discover Amazing Deals">
+    <!-- Hero Section -->
+    <section class="hero-section relative py-12 sm:py-20 text-center">
+        <div class="hero-badge inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-medium rounded-full bg-primary/20 text-primary animate-fade-in">
+            <span class="pulse-dot"></span>
+            New arrivals just dropped!
+        </div>
+
+        <h1 class="hero-title mb-6 text-5xl sm:text-7xl font-black tracking-tight bg-gradient-to-r from-white via-primary to-white bg-clip-text text-transparent animate-slide-up">
+            GreatBuys
+        </h1>
+
+        <p class="hero-subtitle max-w-2xl mx-auto mb-10 text-xl sm:text-2xl text-gray-300 leading-relaxed animate-slide-up-delay">
+            Discover incredible deals on premium products. Shop smarter, save bigger, and enjoy the best shopping experience online.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-up-delay-2">
+            <a href="/blobs" class="btn btn-lg btn-primary glow-effect sm:min-w-56">
+                <span>Shop Now</span>
+                <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </a>
+            <a href="/image-cdn" class="btn btn-lg btn-secondary sm:min-w-56">
+                View Collections
+            </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="flex flex-wrap justify-center gap-6 mt-12 pt-8 border-t border-white/10">
+            <div class="trust-badge flex items-center gap-2 text-sm text-gray-400">
+                <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                Free Shipping
+            </div>
+            <div class="trust-badge flex items-center gap-2 text-sm text-gray-400">
+                <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                30-Day Returns
+            </div>
+            <div class="trust-badge flex items-center gap-2 text-sm text-gray-400">
+                <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                Secure Checkout
+            </div>
+            <div class="trust-badge flex items-center gap-2 text-sm text-gray-400">
+                <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                24/7 Support
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section py-16 sm:py-24">
+        <h2 class="text-center mb-4 text-3xl sm:text-4xl font-bold">Why Shop With Us?</h2>
+        <p class="text-center text-gray-400 mb-12 max-w-xl mx-auto">We're committed to providing you with the best shopping experience possible.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((feature, index) => (
+                <div class="feature-card group p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 hover:bg-white/10 transition-all duration-300 hover:-translate-y-1" style={`animation-delay: ${index * 100}ms`}>
+                    <div class="feature-icon text-4xl mb-4 transform group-hover:scale-110 transition-transform duration-300">{feature.icon}</div>
+                    <h3 class="text-lg font-semibold mb-2 text-white">{feature.title}</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">{feature.description}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-banner relative overflow-hidden rounded-3xl p-8 sm:p-12 my-8 bg-gradient-to-r from-primary/30 via-primary/10 to-complementary/30 border border-primary/20">
+        <div class="promo-glow"></div>
+        <div class="relative z-10 text-center">
+            <span class="inline-block px-4 py-1 mb-4 text-xs font-bold uppercase tracking-wider bg-primary text-primary-content rounded-full">Limited Time Offer</span>
+            <h2 class="text-3xl sm:text-5xl font-black mb-4">Save Up To 50% Off</h2>
+            <p class="text-gray-300 mb-6 max-w-md mx-auto">Don't miss out on our biggest sale of the season. Premium products at unbeatable prices.</p>
+            <a href="/revalidation" class="btn btn-lg btn-primary">
+                Claim Your Discount
+            </a>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section py-16 sm:py-24">
+        <h2 class="text-center mb-4 text-3xl sm:text-4xl font-bold">Loved by Thousands</h2>
+        <p class="text-center text-gray-400 mb-12 max-w-xl mx-auto">See what our happy customers have to say about their experience.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {testimonials.map((testimonial, index) => (
+                <div class="testimonial-card p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-300" style={`animation-delay: ${index * 150}ms`}>
+                    <div class="flex gap-1 mb-4">
+                        {Array(testimonial.rating).fill(0).map(() => (
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                        ))}
+                    </div>
+                    <p class="text-gray-300 mb-4 italic">"{testimonial.text}"</p>
+                    <p class="text-sm font-semibold text-primary">{testimonial.name}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section py-16 sm:py-24 text-center">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-3xl sm:text-5xl font-black mb-6">Ready to Start Shopping?</h2>
+            <p class="text-xl text-gray-300 mb-8">Join thousands of satisfied customers and discover why GreatBuys is the smart choice.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/blobs" class="btn btn-lg btn-primary glow-effect">
+                    Start Shopping
+                </a>
+                <a href="/edge" class="btn btn-lg btn-secondary">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
 </Layout>
