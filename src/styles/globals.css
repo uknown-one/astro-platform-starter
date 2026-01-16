@@ -5,6 +5,9 @@
     --color-primary: #f67280;
     --color-primary-content: #101828;
     --color-complementary: #355c7d;
+    --color-dark: #1a1a2e;
+    --color-amazon-orange: #ff9900;
+    --color-amazon-orange-dark: #e88a00;
     --background-image-noise: linear-gradient(
             to bottom,
             color-mix(in oklab, var(--color-gray-950) 0%, transparent),
