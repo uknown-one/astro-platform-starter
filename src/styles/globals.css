@@ -5,6 +5,7 @@
     --color-primary: #f67280;
     --color-primary-content: #101828;
     --color-complementary: #355c7d;
+    --color-accent: #6c5ce7;
     --background-image-noise: linear-gradient(
             to bottom,
             color-mix(in oklab, var(--color-gray-950) 0%, transparent),
@@ -56,13 +57,17 @@
     }
 
     .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
+        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-all duration-300;
         padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
         font-size: var(--btn-font-size, 0.875rem);
-        border-radius: var(--btn-border-radius, 0.25rem);
+        border-radius: var(--btn-border-radius, 0.5rem);
 
         &:hover {
-            @apply bg-primary/85;
+            @apply bg-primary/85 transform -translate-y-0.5;
+        }
+
+        &:active {
+            @apply transform translate-y-0;
         }
 
         &:disabled {
@@ -70,9 +75,131 @@
         }
     }
 
+    .btn-primary {
+        @apply bg-primary text-primary-content;
+
+        &:hover {
+            @apply bg-primary/90;
+        }
+    }
+
+    .btn-secondary {
+        @apply bg-white/10 text-white border border-white/20;
+
+        &:hover {
+            @apply bg-white/20 border-white/40;
+        }
+    }
+
     .btn-lg {
         --btn-font-size: 1.125rem;
         --btn-px: 1.5rem;
         --btn-py: 1.125rem;
+    }
+
+    .glow-effect {
+        box-shadow: 0 0 20px rgba(246, 114, 128, 0.3);
+
+        &:hover {
+            box-shadow: 0 0 30px rgba(246, 114, 128, 0.5), 0 0 60px rgba(246, 114, 128, 0.2);
+        }
+    }
+
+    .pulse-dot {
+        @apply inline-block w-2 h-2 rounded-full bg-primary;
+        animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    .promo-glow {
+        @apply absolute inset-0 opacity-50;
+        background: radial-gradient(ellipse at center, rgba(246, 114, 128, 0.2) 0%, transparent 70%);
+        animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    .trust-badge {
+        @apply transition-all duration-300;
+
+        &:hover {
+            @apply text-white transform scale-105;
+        }
+    }
+
+    .feature-card {
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
+    }
+
+    .testimonial-card {
+        animation: fade-in-up 0.6s ease-out forwards;
+        opacity: 0;
+    }
+
+    .animate-fade-in {
+        animation: fade-in 0.6s ease-out forwards;
+    }
+
+    .animate-slide-up {
+        animation: slide-up 0.8s ease-out forwards;
+    }
+
+    .animate-slide-up-delay {
+        animation: slide-up 0.8s ease-out 0.2s forwards;
+        opacity: 0;
+    }
+
+    .animate-slide-up-delay-2 {
+        animation: slide-up 0.8s ease-out 0.4s forwards;
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(246, 114, 128, 0.7);
+    }
+    50% {
+        opacity: 0.8;
+        box-shadow: 0 0 0 8px rgba(246, 114, 128, 0);
+    }
+}
+
+@keyframes glow-pulse {
+    0%, 100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.6;
     }
 }
